@@ -1,0 +1,13 @@
+﻿@{
+	ViewData["Title"] = "Fornecedor";
+}
+@model ProjetoMVC.Models.Fornecedor
+
+	<div class="text-center">
+	<h1>CRUD de Fornecedor</h1>
+	<p>Tem certeza que deseja excluir o fornecedor @Model.Nome?</p>
+		<form asp-action="DeleteConfirmed" method="post">
+			<input type="hidden" asp-for="Id" />
+			<button type="submit">Confirmar Exclusão</button>
+		</form>
+	</div>

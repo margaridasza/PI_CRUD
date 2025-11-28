@@ -1,0 +1,35 @@
+﻿@{
+	ViewData["Title"] = "Produtos";
+}
+@model IEnumerable<ProjetoMVC.Models.Produto>
+
+	<div class="text-center">
+		<h1>CRUD de Produtos</h1>
+		<a href="/Produto/Create">Cadastrar Produto</a>
+		<table>
+			<tr>
+				<th>ID</th>
+				<th>NOME</th>
+				<th>CATEGORIA</th>
+				<th>PREÇO</th>
+				<th>DATA DE VENCIMENTO</th>
+				<th>FORNECEDOR</th>
+				<th>AÇÕES</th>
+			</tr>
+		@foreach(var produto in Model)
+		{
+			<tr>
+				<td>@produto.Id</td>
+				<td>@produto.Nome</td>
+				<td>@produto.Categoria</td>
+				<td>@produto.Preco</td>
+				<td>@Html.DisplayFor(model=>produto.DataVencimento)</td>
+				<td>@produto.Fornecedor?.Nome</td>
+				<td>
+					<a href="/Produto/Edit/@produto.Id">Editar</a>
+					<a href="/Produto/Delete/@produto.Id">Excluir</a>
+				</td>
+			</tr>
+		}
+		</table>
+	</div>
